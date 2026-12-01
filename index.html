@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>BuildFlow</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="topbar">
+		<h1>BuildFlow</h1>
+		<nav>
+			<a href="#dashboard">Dashboard</a>
+			<a href="#site">On-Site Portal</a>
+			<a href="#inventory">Inventory</a>
+			<a href="#reports">Reports</a>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section id="dashboard" class="kpis">
+			<div class="card">
+				<h3>Project Progress</h3>
+				<p id="progressVal">68%</p>
+			</div>
+			<div class="card">
+				<h3>Budget Used</h3>
+				<p id="budgetVal">4.2M / 6.5M</p>
+			</div>
+			<div class="card">
+				<h3>Stock Alerts</h3>
+				<p id="alertVal">1 Low Item</p>
+			</div>
+		</section>
+
+		<section id="site" class="panel">
+			<h2>On-Site Daily Log</h2>
+			<form id="siteForm">
+				<input type="text" id="taskName" placeholder="Task name" required />
+				<input type="number" id="taskProgress" min="0" max="100" placeholder="Progress %" required />
+				<select id="materialUsed">
+					<option value="cement">Cement (Tons)</option>
+					<option value="steel">Steel (Tons)</option>
+				</select>
+				<input type="number" id="qtyUsed" min="0" step="0.5" placeholder="Quantity used" required />
+				<button type="submit">Save Update</button>
+			</form>
+		</section>
+
+		<section id="inventory" class="panel">
+			<h2>Inventory &amp; Project Logs</h2>
+			<input type="text" id="searchInput" placeholder="Search task or material..." />
+			<table>
+				<thead>
+					<tr>
+						<th>Task / Item</th>
+						<th>Progress</th>
+						<th>Cement Remaining (Tons)</th>
+						<th>Steel Remaining (Tons)</th>
+					</tr>
+				</thead>
+				<tbody id="logsTableBody"></tbody>
+			</table>
+		</section>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>
